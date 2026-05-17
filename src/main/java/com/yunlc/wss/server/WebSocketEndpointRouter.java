@@ -41,7 +41,7 @@ public class WebSocketEndpointRouter {
     //     return methodMapping.getBeforeHandshake() != null;
     // }
 
-    public void doBeforeHandshake(Channel channel, FullHttpRequest req, String path) {
+    public boolean doBeforeHandshake(Channel channel, String path, Map<String, List<String>> parameters) {
         // WebSocketMethodMapping methodMapping = getWebSocketMethodMapping(path, channel);
 
         // Object implement = null;
@@ -66,11 +66,12 @@ public class WebSocketEndpointRouter {
         // }
         WebSocketEndpointHandler endpointHandler = getEndpointHandler(path, channel);
         if (endpointHandler != null) {
-            endpointHandler.beforeHandshake(path, channel);
+            return endpointHandler.beforeHandshake(channel, path, parameters);
         }
+        return false;
     }
 
-    public void doOnOpen(Channel channel, FullHttpRequest req, String path) {
+    public void doOnOpen(Channel channel, String path, Map<String, List<String>> parameters) {
         // WebSocketMethodMapping methodMapping = getWebSocketMethodMapping(path, channel);
 
         // Object implement = channel.attr(WEB_SOCKET_KEY).get();
@@ -88,7 +89,7 @@ public class WebSocketEndpointRouter {
 
         WebSocketEndpointHandler endpointHandler = getEndpointHandler(path, channel);
         if (endpointHandler != null) {
-            endpointHandler.onOpen(channel, req);
+            endpointHandler.onOpen(channel, path, parameters);
         }
         // Method onOpenMethod = methodMapping.getOnOpen();
         // if (onOpenMethod != null) {

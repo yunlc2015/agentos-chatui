@@ -23,4 +23,6 @@ public interface AppService {
 
     AppProject selectAppProjectByAppIdAndClientId(int appId, String clientId);
 
+    AppProject selectAppProjectByToken(String token);
+
 }

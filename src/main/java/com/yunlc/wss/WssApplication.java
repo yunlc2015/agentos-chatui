@@ -6,6 +6,7 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 import com.yunlc.wss.impl.CsEndpointHandler;
+import com.yunlc.wss.impl.RobotEndpointHandler;
 import com.yunlc.wss.server.WebSocketEndpointRouter;
 import com.yunlc.wss.server.WebsocketServer;
 
@@ -23,7 +24,10 @@ public class WssApplication implements CommandLineRunner {
     private WebSocketEndpointRouter endpointRouter;
 
     @Autowired
-    private CsEndpointHandler csHandler;
+    private CsEndpointHandler csEpHandler;
+
+    @Autowired
+    private RobotEndpointHandler robotEpHandler;
 
     /**
      * netty 启动
@@ -32,7 +36,8 @@ public class WssApplication implements CommandLineRunner {
      */
     @Override
     public void run(String... args) throws Exception {
-        endpointRouter.addHandler("/cs", csHandler);
+        endpointRouter.addHandler("/cs", csEpHandler);
+        endpointRouter.addHandler("/robot", robotEpHandler);
         websocketServer.start();
     }
 }

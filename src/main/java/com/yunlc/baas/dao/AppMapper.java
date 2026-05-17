@@ -48,4 +48,6 @@ public interface AppMapper {
         @Param("appId")int appId,
         @Param("clientId")String clientId);
 
+    AppProject selectAppProjectByToken(String token);
+
 }

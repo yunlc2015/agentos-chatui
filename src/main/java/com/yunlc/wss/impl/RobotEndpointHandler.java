@@ -21,7 +21,7 @@ public class RobotEndpointHandler extends WebSocketEndpointHandler {
     @Override
     public void onMessage(Channel channel, TextWebSocketFrame textFrame) {
         String msg = textFrame.text();
-        channel.writeAndFlush("收到消息："+msg);
+        channel.writeAndFlush(new TextWebSocketFrame("收到消息："+msg));
     }
     
 }

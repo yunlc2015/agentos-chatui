@@ -157,17 +157,17 @@ public class HttpRequestHandler extends SimpleChannelInboundHandler<FullHttpRequ
 
         String subprotocols = null;
 
-        //if (webSocketEndpointServer.hasBeforeHandshake(channel, pattern)) {
-            endpointRouter.doBeforeHandshake(channel, req, pattern);
-            if (!channel.isActive()) {
-                return;
-            }
+        if (!endpointRouter.doBeforeHandshake(channel, pattern, decoder.parameters())) {
+        //if (!channel.isActive()) {
+            FullHttpResponse res = new DefaultFullHttpResponse(HTTP_1_1, FORBIDDEN);
+            sendHttpResponse(ctx, req, res);
+            return;
+        }
 
-            AttributeKey<String> subprotocolsAttrKey = AttributeKey.valueOf("subprotocols");
-            if (channel.hasAttr(subprotocolsAttrKey)) {
-                subprotocols = ctx.channel().attr(subprotocolsAttrKey).get();
-            }
-        //}
+        AttributeKey<String> subprotocolsAttrKey = AttributeKey.valueOf("subprotocols");
+        if (channel.hasAttr(subprotocolsAttrKey)) {
+            subprotocols = ctx.channel().attr(subprotocolsAttrKey).get();
+        }
 
         // Handshake
         WebSocketServerHandshakerFactory wsFactory = new WebSocketServerHandshakerFactory(getWebSocketLocation(req), subprotocols, true); //, webSocketConfig.getMaxFramePayloadLength());
@@ -195,7 +195,7 @@ public class HttpRequestHandler extends SimpleChannelInboundHandler<FullHttpRequ
                     if (isCors) {
                         pipeline.remove(CorsHandler.class);
                     }
-                    endpointRouter.doOnOpen(channel, req, finalPattern);
+                    endpointRouter.doOnOpen(channel, finalPattern, decoder.parameters());
                 } else {
                     webSocketServerHandshaker.close(channel, new CloseWebSocketFrame());
                 }

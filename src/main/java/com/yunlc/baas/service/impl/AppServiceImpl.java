@@ -54,4 +54,9 @@ public class AppServiceImpl implements AppService {
     public AppProject selectAppProjectByAppIdAndClientId(int appId, String clientId) {
         return mapper.selectAppProjectByAppIdAndClientId(appId, clientId);
     }
+
+    @Override
+    public AppProject selectAppProjectByToken(String token) {
+        return mapper.selectAppProjectByToken(token);
+    }
 }
