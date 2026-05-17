@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.yunlc.baas.dao.ProductMapper" >
+
+    <update id="updateProductSerialno">
+        update ylc_productserialno
+         set userId=#{userId},
+            status=#{status},
+            updateTime=#{updateTime}
+        where id=#{id}
+    </update>
+
+    <select id="selectProductByModel" resultType="com.yunlc.baas.model.Product"  >
+        select *
+        from ylc_product
+        where appId=#{appId} and model=#{model}
+        limit 1
+    </select>
+
+    <select id="selectProductSerialnoByNo" resultType="com.yunlc.baas.model.ProductSerialno"  >
+        select *
+        from ylc_productserialno
+        where productId=#{productId} and serialno=#{serialno}
+        limit 1
+    </select>
+
+</mapper>

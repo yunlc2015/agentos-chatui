@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.yunlc.baas.dao.KnowledgeMapper" >
+
+    <select id="selectKnowledgeByProjectIdAndUserId" resultType="com.yunlc.baas.model.Knowledge"  >
+        select *
+            from ylc_knowledge
+            where userId=#{userId} 
+                and id in (select knowledgeId from ylc_knowledge_project 
+                                where projectId=#{projectId} and userId=#{userId})
+            limit 1
+    </select>
+
+    <select id="selectKnowledgeListByUserId" resultType="com.yunlc.baas.model.Knowledge"  >
+        select *
+            from ylc_knowledge
+            where userId=#{userId}
+            limit 1
+    </select>
+
+</mapper>
