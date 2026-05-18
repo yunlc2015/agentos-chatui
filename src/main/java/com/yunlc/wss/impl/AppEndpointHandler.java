@@ -28,15 +28,15 @@ public class AppEndpointHandler extends WebSocketEndpointHandler {
     @Override
     public boolean beforeHandshake(Channel channel, String path, Map<String, List<String>> parameters) {
 
-        if (!parameters.containsKey("token")) {
-            log.error("token未设置");
+        if (!parameters.containsKey("serialno")) {
+            log.error("serialno未设置");
             return false;
         }
 
-        String token = parameters.get("token").get(0);
-        AppProject project = appService.selectAppProjectBySerialno2(token);
+        String serialno = parameters.get("serialno").get(0);
+        AppProject project = appService.selectAppProjectBySerialno2(serialno);
         if (project == null) {
-            log.error("无效的Token: {}", token);
+            log.error("无效的Serialno: {}", serialno);
             return false;
         }
         

@@ -5,7 +5,6 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Objects;
 import java.util.concurrent.TimeUnit;
 
 import org.slf4j.Logger;
@@ -24,7 +23,6 @@ import com.yunlc.ai.ChatService;
 import com.yunlc.ai.EmbeddingService;
 import com.yunlc.ai.ChatResponse.Choice;
 import com.yunlc.ai.ChatResponse.ToolCall;
-import com.yunlc.baas.model.LlmProvider;
 import com.yunlc.baas.model.LlmProviderService;
 import com.yunlc.baas.model.LlmTokenUsage;
 

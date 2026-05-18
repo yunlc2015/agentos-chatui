@@ -65,6 +65,8 @@ public class QAServiceInstance {
     private Knowledge knowledge;  // 知识库
     private VectorStore vectorStore;  // 向量存储
     private List<Map<String, Object>> messageList = new ArrayList<>();
+    private String user_md;
+    private String soul_md;
 
     public QAServiceInstance(AppProject project, String custId) {
         this.project = project;
@@ -180,6 +182,15 @@ public class QAServiceInstance {
         }
 
         // 获取提示词
+        if (StrUtil.isNotEmpty(project.getUserSettings())) {
+            try {
+                Map<String, Object> settingsMap = (Map<String, Object>)jsonMapper.readValue(project.getUserSettings(), Map.class);
+                user_md = settingsMap.getOrDefault("user.md", "").toString();
+                soul_md = settingsMap.getOrDefault("soul_md", "").toString();
+            } catch (IOException ex) {
+                log.error(ex.getMessage(), ex);
+            }
+        }
 
         // 获取用户历史对话
     }
@@ -225,6 +236,13 @@ public class QAServiceInstance {
         String reasoningContent="";
         try {
         // 调用AI
+            if (!StrUtil.isEmpty(user_md) || !StrUtil.isEmpty(soul_md)) {
+                Map<String, Object> systemMsg = new HashMap<>();
+                systemMsg.put("role", "system");
+                systemMsg.put("content", user_md + "\r\n\r\n" + soul_md);
+                messageList.add(0, systemMsg);
+            }
+
             ChatResponse chatResp = chatService.chatCompletions(chatProviderService, chatOptionsMap, messageList, null);
             if (chatResp.getCode() != 200) {
                 return JsonResult.fail(-1,"出现错误，请稍后再试。");
