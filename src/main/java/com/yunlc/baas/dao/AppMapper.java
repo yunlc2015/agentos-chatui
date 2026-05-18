@@ -37,6 +37,9 @@ public interface AppMapper {
         @Param("productId")int productId, 
         @Param("serialno")String serialno);
 
+    AppProject selectAppProjectBySerialno2(
+        @Param("serialno")String serialno);
+
     void insertAppProject(AppProject project);
 
     void updateAppDeviceLeast(
@@ -47,7 +50,5 @@ public interface AppMapper {
     AppProject selectAppProjectByAppIdAndClientId(
         @Param("appId")int appId,
         @Param("clientId")String clientId);
-
-    AppProject selectAppProjectByToken(String token);
 
 }

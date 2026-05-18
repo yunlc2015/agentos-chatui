@@ -3,7 +3,7 @@
 <mapper namespace="com.yunlc.baas.dao.AiMapper" >
 
     <select id="selectLlmProviderServiceByNameAndKind" resultType="com.yunlc.baas.model.LlmProviderService">
-        select s.*, p.baseUrl, b.serviceClazz
+        select s.*, p.baseUrl, p.serviceClazz
           from ylc_llmproviderservice s
             inner join ylc_llmprovider p on s.providerName=p.name
           where s.providerName=#{name} and s.serviceKind=#{kind}

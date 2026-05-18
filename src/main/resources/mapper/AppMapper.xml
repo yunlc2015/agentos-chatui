@@ -47,6 +47,12 @@
         where appId=#{appId} and productId=#{productId} and serialno=#{serialno}
     </select>
 
+    <select id="selectAppProjectBySerialno2" resultType="com.yunlc.baas.model.AppProject"  >
+        select *
+        from ylc_hwappproject
+        where serialno=#{serialno}
+    </select>
+
     <select id="selectAppProjectByAppIdAndClientId" resultType="com.yunlc.baas.model.AppProject"  >
         select *
         from ylc_hwappproject

@@ -1,27 +1,32 @@
 package com.yunlc.wss.impl;
 
 import java.util.Map;
+import java.io.IOException;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.ApplicationContext;
 import org.springframework.stereotype.Component;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.yunlc.JsonResult;
 
 import io.netty.channel.Channel;
 import io.netty.handler.codec.http.websocketx.TextWebSocketFrame;
 import io.netty.util.AttributeKey;
 
 /**
- * 客服应用
+ * 问答应用WebSocket端点处理
  */
 @Component
-public class CsEndpointHandler extends AppEndpointHandler {
+public class QAEndpointHandler extends AppEndpointHandler {
 
-    private static final AttributeKey<CsServiceInstance> INSTANCE_KEY = AttributeKey.newInstance("INSTANCE_KEY");
+    private static final AttributeKey<QAServiceInstance> INSTANCE_KEY = AttributeKey.newInstance("INSTANCE_KEY");
 
     @Autowired
     private ApplicationContext appContext;
+    @Autowired
+    private ObjectMapper jsonMapper;
 
     @Override
     public boolean beforeHandshake(Channel channel, String path, Map<String, List<String>> parameters) {
@@ -38,7 +43,7 @@ public class CsEndpointHandler extends AppEndpointHandler {
 
         String custId = parameters.get("custid").get(0);
         // 不同的custId对应不同的CsServiceInstance
-        CsServiceInstance instance = new CsServiceInstance(channel.attr(PROJECT_KEY).get(), custId);
+        QAServiceInstance instance = new QAServiceInstance(channel.attr(PROJECT_KEY).get(), custId);
         appContext.getAutowireCapableBeanFactory().autowireBean(instance);
         
         channel.attr(INSTANCE_KEY).set(instance);
@@ -50,7 +55,7 @@ public class CsEndpointHandler extends AppEndpointHandler {
     public void onOpen(Channel channel, String path, Map<String, List<String>> parameters) {
         super.onOpen(channel, path, parameters);
 
-        CsServiceInstance context = channel.attr(INSTANCE_KEY).get();
+        QAServiceInstance context = channel.attr(INSTANCE_KEY).get();
         context.init();
     }
 
@@ -59,10 +64,18 @@ public class CsEndpointHandler extends AppEndpointHandler {
         super.onMessage(channel, textFrame);
         
         String msg = textFrame.text();
-        CsServiceInstance context = channel.attr(INSTANCE_KEY).get();
-        String response = context.completions(msg);
+        QAServiceInstance context = channel.attr(INSTANCE_KEY).get();
+        
+        JsonResult<Map<String, Object>> response = context.completions(msg);
 
-        channel.writeAndFlush(new TextWebSocketFrame(response));
+        String message = "";
+        try {
+            message = jsonMapper.writeValueAsString(response);
+            channel.writeAndFlush(new TextWebSocketFrame(message));
+        } catch (IOException ex) {
+            log.error(ex.getMessage(), ex);
+        }
+
     }
     
 }

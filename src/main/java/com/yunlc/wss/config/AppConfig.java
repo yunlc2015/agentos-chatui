@@ -12,9 +12,6 @@ public class AppConfig {
     @Value("${app.archive-path}")
     private String archivePath;
 
-    @Value("${app.upload-path}")
-    private String uploadPath;
-
     @Value("${app.base-service}")
     private String baseService;
 
@@ -22,8 +19,6 @@ public class AppConfig {
     private int wssPort;
 
     public String getArchivePath() { return archivePath; }
-
-    public String getUploadPath() { return uploadPath; }
 
     public String getBaseService() { return baseService; }
 

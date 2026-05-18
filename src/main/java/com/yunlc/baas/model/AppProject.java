@@ -9,8 +9,7 @@ public class AppProject {
     private String name;
     private int productId;
     private int userId;
-    private String kind;  //iot, cs
-    private String token;
+    private String kind;  //iot, qa, general, aiagent
     private String serialno;
     private String clientId;
     private String thirdProjectId;
@@ -94,12 +93,6 @@ public class AppProject {
     }
     public void setServiceSettings(String serviceSettings) {
         this.serviceSettings = serviceSettings;
-    }
-    public String getToken() {
-        return token;
-    }
-    public void setToken(String token) {
-        this.token = token;
     }
 
 }

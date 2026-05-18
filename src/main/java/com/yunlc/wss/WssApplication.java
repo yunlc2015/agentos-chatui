@@ -5,7 +5,7 @@ import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
-import com.yunlc.wss.impl.CsEndpointHandler;
+import com.yunlc.wss.impl.QAEndpointHandler;
 import com.yunlc.wss.impl.RobotEndpointHandler;
 import com.yunlc.wss.server.WebSocketEndpointRouter;
 import com.yunlc.wss.server.WebsocketServer;
@@ -24,7 +24,7 @@ public class WssApplication implements CommandLineRunner {
     private WebSocketEndpointRouter endpointRouter;
 
     @Autowired
-    private CsEndpointHandler csEpHandler;
+    private QAEndpointHandler qaEpHandler;
 
     @Autowired
     private RobotEndpointHandler robotEpHandler;
@@ -36,8 +36,9 @@ public class WssApplication implements CommandLineRunner {
      */
     @Override
     public void run(String... args) throws Exception {
-        endpointRouter.addHandler("/cs", csEpHandler);
+        endpointRouter.addHandler("/qa", qaEpHandler);
         endpointRouter.addHandler("/robot", robotEpHandler);
+        
         websocketServer.start();
     }
 }

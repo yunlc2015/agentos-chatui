@@ -127,10 +127,19 @@ public class WebsocketServer {
             //     bootstrap.childOption(ChannelOption.SO_SNDBUF, websocketConfig.getSoSndbuf());
             // }
 
-            ChannelFuture future = bootstrap.bind(config.getWssPort()).sync();
+            ChannelFuture future = bootstrap.bind(config.getWssPort())
+                .addListener(new ChannelFutureListener() {
+                    @Override
+                    public void operationComplete(ChannelFuture future) throws Exception {
+                        if (future.isSuccess()) {
+                            logger.info("WebsocketServer started. port: {}", config.getWssPort());
+                        } else {
+                            logger.error("WebsocketServer start failed. cause: {}", future.cause().getMessage(), future.cause());
+                        }
+                    }
+                })
+                .sync();
             future.channel().closeFuture().sync();
-
-            logger.info("WebsocketServer started. port: {}", config.getWssPort());
 
         } finally {
             bossGroup.shutdownGracefully().syncUninterruptibly();

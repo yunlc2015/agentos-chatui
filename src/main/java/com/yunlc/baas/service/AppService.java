@@ -23,6 +23,6 @@ public interface AppService {
 
     AppProject selectAppProjectByAppIdAndClientId(int appId, String clientId);
 
-    AppProject selectAppProjectByToken(String token);
+    AppProject selectAppProjectBySerialno2(String serialno);
 
 }

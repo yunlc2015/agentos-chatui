@@ -56,7 +56,7 @@ public class AppServiceImpl implements AppService {
     }
 
     @Override
-    public AppProject selectAppProjectByToken(String token) {
-        return mapper.selectAppProjectByToken(token);
+    public AppProject selectAppProjectBySerialno2(String serialno) {
+        return mapper.selectAppProjectBySerialno2(serialno);
     }
 }

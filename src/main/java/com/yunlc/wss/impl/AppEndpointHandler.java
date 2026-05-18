@@ -34,7 +34,7 @@ public class AppEndpointHandler extends WebSocketEndpointHandler {
         }
 
         String token = parameters.get("token").get(0);
-        AppProject project = appService.selectAppProjectByToken(token);
+        AppProject project = appService.selectAppProjectBySerialno2(token);
         if (project == null) {
             log.error("无效的Token: {}", token);
             return false;
