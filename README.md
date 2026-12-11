@@ -1,6 +1,6 @@
 ## AgentOS ChatUI
 
-本程序是云联创AgentOS系统使用WebSocket通道的示例AI智能体应用，
+本程序是云联创AgentOS系统使用WebSocket通道的示例AI智能体应用。
 
 <a href="http://www.yunlc.com.cn/agentos" target="_blank">云联创AgentOS系统</a>是一个以AI智能体为核心的企业级操作系统。
 
