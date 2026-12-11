@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>云联创AgentOS ChatUI</title>
+    <link rel="stylesheet" href="/lib/bootstrap/css/bootstrap.min.css" />
+    
+</head>
+<body style="height: 100vh">
+    <div class="container-fluid h-100 d-flex flex-column pl-0 pr-0">
+        <!-- 顶部标题栏 -->
+        <div class="bg-primary text-white pl-3 pr-3 pt-2 pb-2">云联创AgentOS ChatUI</div>
+        
+        <!-- 消息列表区：flex-grow-1 撑满剩余高度，overflow-auto 启用滚动 -->
+        <div id="chat-box" class="flex-grow-1 overflow-auto p-3" style="background: #fcfcfc;">
+            <!-- 消息动态插入这里 -->
+        </div>
+        
+        <!-- 底部输入区 -->
+        <div class="input-group p-1 border-top bg-white">
+            <input id="message-input" type="text" class="form-control" placeholder="输入消息...">
+            <div class="input-group-append">
+                <button class="btn btn-primary" onclick="sendMessage();">发送</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="/lib/bootstrap/js/bootstrap.min.js"></script>
+    <script th:inline="javascript">
+        let ws = null;
+        
+        function connect() {
+            ws = new WebSocket('ws://localhost:8000/ws?ts=[(${ts})]&sign=[(${sign})]');
+            
+            ws.onopen = function() {
+                console.log('WebSocket连接已建立');
+                //appendMessage('系统消息：连接已建立');
+            };
+            
+            ws.onmessage = function(event) {
+                var msg = JSON.parse(event.data);
+                if (msg.role == "user") {
+                    appendUserMessage(msg.content);
+                } else {
+                    appendAssistantMessage(msg.content);
+                }
+            };
+            
+            ws.onclose = function() {
+                console.log('WebSocket连接已关闭');
+                //appendMessage('系统消息：连接已关闭');
+            };
+            
+            ws.onerror = function(error) {
+                console.error('WebSocket错误：', error);
+                //appendMessage('系统消息：连接发生错误');
+            };
+        }
+        
+        function sendMessage() {
+            const messageInput = document.getElementById('message-input');
+            const message = messageInput.value;
+            
+            if (ws && message) {
+                ws.send(message);
+                appendUserMessage(message);
+                messageInput.value = '';
+            }
+        }
+        
+        function appendUserMessage(message) {
+            const chatBox = document.getElementById('chat-box');
+            
+            var userMsgDiv = "<div class=\"d-flex justify-content-end mb-3\">\
+  <div class=\"bg-light border rounded p-2\" style=\"max-width: 80%;\">"
+    + message + 
+  "</div>\
+</div>";
+            chatBox.insertAdjacentHTML('beforeend', userMsgDiv);
+        }
+        
+        function appendAssistantMessage(message) {
+            const chatBox = document.getElementById('chat-box');
+
+            var assMsgDiv = "<div class=\"d-flex justify-content-start mb-3\">\
+  <div class=\"bg-white border rounded p-2\" style=\"max-width: 80%;\">"
+    + message +
+  "</div>\
+</div>";
+            chatBox.insertAdjacentHTML('beforeend', assMsgDiv);
+        }
+
+        // 页面加载完成后连接WebSocket
+        window.onload = connect;
+    </script>
+</body>
+</html>

@@ -3,7 +3,7 @@ server:
   
 spring:
   application:
-    name: yunlc-wss
+    name: agentos-chatui
 
   profiles:
     active: dev
@@ -11,6 +11,12 @@ spring:
   jackson:
     date-format: yyyy-MM-dd HH:mm:ss
     time-zone: GMT+8
+    
+  thymeleaf:
+    prefix: classpath:/templates/
+    suffix: .html
+    mode: HTML
+    encoding: UTF-8
 
 logging:
   file:
@@ -18,9 +24,6 @@ logging:
   level:
     ROOT: info
   
-mybatis:
-  mapper-locations: classpath:mapper/*.xml
-
 app:
   version: @project.version@
   wss:

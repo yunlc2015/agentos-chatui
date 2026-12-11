@@ -1,13 +1,3 @@
 spring:
-  datasource:
-    url: jdbc:mysql://lipotes-mysql/yunlc?useUnicode=true&characterEncoding=utf-8&serverTimezone=Asia/Shanghai
-    username: root
-    password: WDa2n*5tc9dAc
-    driver-class-name: com.mysql.cj.jdbc.Driver
-    hikari: 
-      maxLifetime: 300000
-      maximumPoolSize: 5
-
-app:
-  archive-path:
-  base-service: lipotes-base
+  thymeleaf:
+    cache: true        # 开发时关闭缓存，改模板立即生效

@@ -1,9 +1,0 @@
-## AI
-
-### DeepSeek
-
-
-### ZhiPu
-
-
-### OpenAI
